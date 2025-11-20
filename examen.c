@@ -1,3 +1,6 @@
+/*Mariana Gutiérrez Acosta
+Proyecto Final*/
+
 #include <stdio.h>
 
 #define MAX_OYENTES 100
@@ -12,42 +15,52 @@ int leerVotos(int votos[MAX_OYENTES][3])
         printf("Oyente %d: ", i);
         scanf("%d", &votos[i][0]);
         if (votos[i][0] == -1) break;
+        
         scanf("%d %d", &votos[i][1], &votos[i][2]);
         i++;
     }
-    return i; // número de oyentes registrados
+    return i;
 }
 // Función para calcular puntos por canción
 void calcularPuntosCanciones(int votos[MAX_OYENTES][3], int numOyentes, int canciones[NUM_CANCIONES]) 
 {
-    for (int i = 0; i < NUM_CANCIONES; i++) canciones[i] = 0;
-    for (int i = 0; i < numOyentes; i++) 
-    {
-        canciones[votos[i][0]] += 3;
-        canciones[votos[i][1]] += 2;
-        canciones[votos[i][2]] += 1;
-    }
+    int i;
+    for (i = 0; i < NUM_CANCIONES; i++) canciones[i] = 0;
+    
+        for (i = 0; i < numOyentes; i++) 
+        {
+            canciones[votos[i][0]] += 3;
+            canciones[votos[i][1]] += 2;
+            canciones[votos[i][2]] += 1;
+        }
 }
 // Función para encontrar las dos canciones más votadas
 void mejoresCanciones(int canciones[NUM_CANCIONES], int *primera, int *segunda) 
 {
-    *primera = 0; *segunda = 1;
-    for (int i = 0; i < NUM_CANCIONES; i++) 
+    int i;
+    *primera = 0; 
+    *segunda = 1;
+    
+    for (i = 0; i < NUM_CANCIONES; i++) 
     {
         if (canciones[i] > canciones[*primera]) 
         {
             *segunda = *primera;
             *primera = i;
         } 
-        else 
+        else
+        {
           if (canciones[i] > canciones[*segunda] && i != *primera) 
           {
             *segunda = i;
           }
+        }
     }
 }
 // Función para calcular puntos de cada oyente
-void calcularPuntosOyentes(int votos[MAX_OYENTES][3], int numOyentes, int primera, int segunda, int puntosOyentes[MAX_OYENTES]) {
+void calcularPuntosOyentes(int votos[MAX_OYENTES][3], int numOyentes, int primera, int segunda, int puntosOyentes[MAX_OYENTES]) 
+{
+    int i,j;
     for (int i = 0; i < numOyentes; i++) 
     {
         puntosOyentes[i] = 0;
@@ -69,9 +82,7 @@ int ganadorOyente(int puntosOyentes[MAX_OYENTES], int numOyentes)
     for (int i = 1; i < numOyentes; i++) 
     {
         if (puntosOyentes[i] > puntosOyentes[ganador]) 
-        {
             ganador = i;
-        }
     }
     return ganador;
 }
@@ -82,30 +93,24 @@ int main()
     int canciones[NUM_CANCIONES];
     int puntosOyentes[MAX_OYENTES];
     int numOyentes, primera, segunda, ganador;
+    int i;
 
-    // 1. Leer votos
     numOyentes = leerVotos(votos);
-    // 2. Calcular puntos por canción
     calcularPuntosCanciones(votos, numOyentes, canciones);
-    // 3. Determinar canciones más votadas
     mejoresCanciones(canciones, &primera, &segunda);
-    // Mostrar resultados de canciones
     printf("\nResultados por canción:\n");
-    for (int i = 0; i < NUM_CANCIONES; i++) 
-    {
+    for (i = 0; i < NUM_CANCIONES; i++)
         printf("Canción %d: %d votos\n", i, canciones[i]);
-    }
+    
     printf("1ª canción más votada: %d\n", primera);
     printf("2ª canción más votada: %d\n", segunda);
-    // 4. Calcular puntos de oyentes
+    
     calcularPuntosOyentes(votos, numOyentes, primera, segunda, puntosOyentes);
-    // Mostrar puntos de oyentes
+    
     printf("\nPuntos de oyentes:\n");
-    for (int i = 0; i < numOyentes; i++) 
-    {
+    for (i = 0; i < numOyentes; i++) 
         printf("Oyente %d: %d puntos\n", i, puntosOyentes[i]);
-    }
-    // 5. Determinar ganador
+    
     ganador = ganadorOyente(puntosOyentes, numOyentes);
     printf("\nGanador: el oyente número %d\n", ganador);
 
